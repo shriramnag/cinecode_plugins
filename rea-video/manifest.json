@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "id": "rea-video",
+  "name": "REA Video \u00b7 Reverse Engineer Videos",
+  "version": "0.1.0",
+  "description": "Reverse-engineer any video shot by shot (live action vs AI vs 3D/code render), generate VIDEO.md timelines, extract audio stems, and plan remakes in CineCode-AI.",
+  "icon": "icon.svg"
+}

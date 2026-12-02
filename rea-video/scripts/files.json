@@ -1,0 +1,9 @@
+{
+  "version": "0.1.0",
+  "files": [
+    "files.json",
+    "rea-video-setup.sh",
+    "rea-video",
+    "rea-video-chroot"
+  ]
+}

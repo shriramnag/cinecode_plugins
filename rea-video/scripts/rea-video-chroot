@@ -1,0 +1,4 @@
+#!/bin/bash
+# CineCode-AI · run rea-video in Ubuntu chroot
+export PATH="/opt/antigem/tools/rea-video-venv/bin:$PATH"
+exec /opt/antigem/tools/rea-video-venv/bin/rea-video "$@"

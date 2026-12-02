@@ -1,0 +1,22 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# CineCode-AI · run rea-video inside the Ubuntu container with project & storage paths accessible
+P=/data/data/com.termux/files/usr
+H=/data/data/com.termux/files/home
+export PREFIX="$P" PATH="$P/bin:$PATH" TMPDIR="${TMPDIR:-$P/tmp}"
+C="${REA_CONTAINER:-ubuntu}"
+
+if [ ! -d "$P/var/lib/proot-distro/containers/$C/rootfs/usr" ]; then
+    echo "rea-video: Ubuntu container '$C' is not installed (open Settings → REA → REA Video)." >&2
+    exit 1
+fi
+
+workdir=/root
+case "$PWD" in
+    /data/data/com.termux/files/home*|/sdcard*|/storage/*) workdir="$PWD" ;;
+    /data/user/0/com.termux/files/home*) workdir="/data/data/com.termux/files/home${PWD#/data/user/0/com.termux/files/home}" ;;
+esac
+
+exec proot-distro login "$C" --shared-tmp -b "$H:/data/user/0/com.termux/files/home" -w "$workdir" -- \
+    /usr/bin/env -i HOME=/root LANG=C.UTF-8 "TERM=${TERM:-xterm-256color}" \
+    PATH=/root/tools/rea-video-venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+    /root/tools/rea-video-venv/bin/rea-video "$@"
