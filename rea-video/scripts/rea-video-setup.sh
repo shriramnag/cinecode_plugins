@@ -71,6 +71,7 @@ step_install() {
     if [ "$RUNTIME" = termux ]; then
         if ! command -v proot-distro >/dev/null 2>&1; then
             say "Installing proot-distro in Termux…"
+            dpkg --configure -a >/dev/null 2>&1 || true
             apt-get update -q && apt-get install -y -q $KEEP proot-distro || die "Failed to install proot-distro"
         fi
         if ! has_container; then
@@ -85,25 +86,44 @@ step_install() {
         || die "Could not install ffmpeg/python3 in Ubuntu"
 
     say "Downloading & installing rea-video into Ubuntu Python venv…"
-    inside "
-set -e
+    mkdir -p "$ROOTFS$T"
+    cat > "$ROOTFS$T/.rea-video-inner-install.sh" <<EOS
+set -euo pipefail
 mkdir -p '$T'
 rm -rf '$T/rea-video-src.tmp' '$T/rea-video-src'
 mkdir -p '$T/rea-video-src.tmp'
-curl -fsSL '$REPO_ARCHIVE_URL' | tar -xz -C '$T/rea-video-src.tmp'
-SRC_DIR=\$(find '$T/rea-video-src.tmp' -maxdepth 2 -type d -name rea-video | head -n1)
-[ -d \"\$SRC_DIR\" ] || { echo 'rea-video folder missing in archive' >&2; exit 1; }
-mv \"\$SRC_DIR\" '$T/rea-video-src'
+curl -fsSL --retry 3 '$REPO_ARCHIVE_URL' | tar --no-same-owner -xz -C '$T/rea-video-src.tmp'
+SRC_DIR=\$(find '$T/rea-video-src.tmp' -maxdepth 2 -type d -name rea-video-src | head -n1 || true)
+if [ -z "\$SRC_DIR" ] || [ ! -d "\$SRC_DIR" ]; then
+    SRC_DIR=\$(find '$T/rea-video-src.tmp' -maxdepth 2 -type d -name rea-video | head -n1 || true)
+fi
+[ -d "\$SRC_DIR" ] || { echo 'rea-video source folder missing in archive' >&2; exit 1; }
+mv "\$SRC_DIR" '$T/rea-video-src'
+SKILL_DIR=\$(find '$T/rea-video-src.tmp' -maxdepth 4 -type d -path '*/rea-video/skills/rea-video' | head -n1 || true)
+if [ -n "\$SKILL_DIR" ] && [ -d "\$SKILL_DIR" ]; then
+    rm -rf '$T/rea-video-skill'
+    mv "\$SKILL_DIR" '$T/rea-video-skill'
+fi
 rm -rf '$T/rea-video-src.tmp'
 [ -x '$T/rea-video-venv/bin/pip' ] || python3 -m venv '$T/rea-video-venv'
 '$T/rea-video-venv/bin/pip' install -q --upgrade pip wheel
-if ! '$T/rea-video-venv/bin/pip' install --no-cache-dir '$T/rea-video-src[ocr]'; then
+if '$T/rea-video-venv/bin/pip' install --no-cache-dir --prefer-binary '$T/rea-video-src[ocr]'; then
+    if '$T/rea-video-venv/bin/pip' show opencv-python >/dev/null 2>&1; then
+        '$T/rea-video-venv/bin/pip' uninstall -y opencv-python >/dev/null 2>&1 || true
+        '$T/rea-video-venv/bin/pip' install --no-cache-dir --force-reinstall --no-deps 'opencv-python-headless>=4.8,<5'
+    fi
+else
     echo 'Optional OCR wheel skipped on this architecture; installing core rea-video…'
-    '$T/rea-video-venv/bin/pip' install --no-cache-dir '$T/rea-video-src'
+    '$T/rea-video-venv/bin/pip' install --no-cache-dir --prefer-binary '$T/rea-video-src'
 fi
 ln -sf '$T/rea-video-venv/bin/rea-video' /usr/local/bin/rea-video
+'$T/rea-video-venv/bin/python' -c "import cv2, numpy, yaml, videomd, onnxruntime"
 '$T/rea-video-venv/bin/rea-video' --help >/dev/null
-" || die "rea-video Python setup failed"
+EOS
+    inside "bash '$T/.rea-video-inner-install.sh'"
+    rc=$?
+    rm -f "$ROOTFS$T/.rea-video-inner-install.sh"
+    [ $rc -eq 0 ] || die "rea-video Python setup failed"
 
     mkdir -p "$SHARE" "$BIN"
     if [ "$RUNTIME" = chroot ]; then
@@ -112,8 +132,8 @@ ln -sf '$T/rea-video-venv/bin/rea-video' /usr/local/bin/rea-video
         [ -f "$HERE/rea-video" ] && cp -f "$HERE/rea-video" "$SHARE/rea-video" && chmod 755 "$SHARE/rea-video" && ln -sf "$SHARE/rea-video" "$BIN/rea-video"
     fi
 
-    # Link rea-video skill for all CineCode-AI coding agents
-    SKILL_SRC="$ROOTFS$T/rea-video-src/skills/rea-video"
+    SKILL_SRC="$ROOTFS$T/rea-video-skill"
+    [ -d "$SKILL_SRC" ] || SKILL_SRC="$ROOTFS$T/rea-video-src/skills/rea-video"
     if [ -d "$SKILL_SRC" ]; then
         for home_dot in "$UH/.claude" "$UH/.codex" "$UH/.agents" "$UH/.gemini"; do
             as_user mkdir -p "$home_dot/skills"
@@ -143,7 +163,7 @@ step_status() {
 }
 
 step_uninstall() {
-    inside "rm -rf '$T/rea-video-venv' '$T/rea-video-src' /usr/local/bin/rea-video" 2>/dev/null || true
+    inside "rm -rf '$T/rea-video-venv' '$T/rea-video-src' '$T/rea-video-skill' /usr/local/bin/rea-video" 2>/dev/null || true
     rm -f "$BIN/rea-video"
     ok "rea-video removed"
 }

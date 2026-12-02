@@ -4,7 +4,7 @@
     {
       "path": "rea",
       "id": "rea",
-      "name": "REA \u00b7 Reverse Engineering",
+      "name": "REA · Reverse Engineering",
       "version": "1.1.0",
       "description": "Skill for REA (Reverse Engineer Anything): set it up, check its MCP server, and take apart APKs, Flutter, React Native and native code.",
       "icon": "icon.svg"
@@ -36,8 +36,8 @@
     {
       "path": "rea-video",
       "id": "rea-video",
-      "name": "REA Video \u00b7 Reverse Engineer Videos",
-      "version": "0.1.0",
+      "name": "REA Video · Reverse Engineer Videos",
+      "version": "0.1.1",
       "description": "Skill + CLI for video reverse-engineering: shot-by-shot live action vs AI detection, VIDEO.md breakdowns, audio stem analysis, and remake plans.",
       "icon": "icon.svg"
     }

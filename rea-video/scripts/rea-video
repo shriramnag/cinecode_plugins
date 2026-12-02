@@ -16,7 +16,15 @@ case "$PWD" in
     /data/user/0/com.termux/files/home*) workdir="/data/data/com.termux/files/home${PWD#/data/user/0/com.termux/files/home}" ;;
 esac
 
+envs=(
+    HOME=/root LANG=C.UTF-8 "TERM=${TERM:-xterm-256color}"
+    PATH=/root/tools/rea-video-venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    "REA_VIDEO_HOME=${REA_VIDEO_HOME:-$H/.rea-video}"
+    "REA_VIDEO_MODELS=${REA_VIDEO_MODELS:-$H/.cache/rea-video/models}"
+)
+for v in GEMINI_API_KEY REA_GEMINI_MODEL REA_VLM_BASE_URL REA_VLM_API_KEY REA_VLM_MODEL REA_VIDEO_THREADS REA_CHROME HTTP_PROXY HTTPS_PROXY NO_PROXY; do
+    [ -n "${!v:-}" ] && envs+=("$v=${!v}")
+done
+
 exec proot-distro login "$C" --shared-tmp -b "$H:/data/user/0/com.termux/files/home" -w "$workdir" -- \
-    /usr/bin/env -i HOME=/root LANG=C.UTF-8 "TERM=${TERM:-xterm-256color}" \
-    PATH=/root/tools/rea-video-venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
-    /root/tools/rea-video-venv/bin/rea-video "$@"
+    /usr/bin/env -i "${envs[@]}" /root/tools/rea-video-venv/bin/rea-video "$@"
