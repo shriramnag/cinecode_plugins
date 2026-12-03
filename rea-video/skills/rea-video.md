@@ -60,4 +60,24 @@ If `rea-video` is missing, tell the user:
    - Metadata / AIGC / C2PA check: `rea-video probe /path/to/video.mp4`
    - Export printable PDF: `rea-video pdf out/ref`
 
+## 3. Automated AI Video Editing (`rea-video edit`)
+
+Supports **clean visual frames** (`clean_frames=true`, `burn_subtitles=false` by default — never burn on-screen captions unless the user explicitly asks), **YouTube Shorts Vertical 9:16 (1080x1920)** AND **Long-Form Landscape 16:9 (1920x1080)**, automatic silence trimming, Cloned Voice sync (`/data/user/0/ai.antigem/files/home/projects/user_voice/shriram_cloned_voice_sample.mp3`), BGM `sidechaincompress` ducking, `-14 LUFS` loudness normalization, and per-scene hash caching:
+
+```bash
+# Inspect any clip
+rea-video edit inspect input.mp4
+
+# Build 9:16 Shorts OR 16:9 Long Video edit plan (auto silence trim + smart crop/blur_pad)
+rea-video edit plan clip1.mp4 clip2.mp4 --format 9:16 --trim-silence -o out/edit_plan.json
+rea-video edit plan clip1.mp4 clip2.mp4 --format 16:9 --trim-silence -o out/edit_plan_long.json
+
+# Tweak a scene (trim, speed, zoom, voiceover audio, switch 9:16 <-> 16:9, delete/reorder)
+rea-video edit update out/edit_plan.json --scene 1 --speed 1.15 --voiceover scene1_vo.mp3
+
+# Fast draft preview vs full 1080p clean final render
+rea-video edit render out/edit_plan.json --draft -o out/preview.mp4
+rea-video edit render out/edit_plan.json -o out/final.mp4
+```
+
 Read `SKILL.md` (`get_skill_file(name="rea-video", file="SKILL.md")`) before running a full breakdown so all classification, performance, narrative, and remake rules are followed, and always reply in the user's language.

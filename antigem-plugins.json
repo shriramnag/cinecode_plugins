@@ -36,9 +36,9 @@
     {
       "path": "rea-video",
       "id": "rea-video",
-      "name": "REA Video · Reverse Engineer Videos",
-      "version": "0.1.1",
-      "description": "Skill + CLI for video reverse-engineering: shot-by-shot live action vs AI detection, VIDEO.md breakdowns, audio stem analysis, and remake plans.",
+      "name": "REA Video · Reverse Engineer & Edit Videos",
+      "version": "0.2.0",
+      "description": "Skill + CLI for complete video reverse-engineering AND clean-frame automated video editing (9:16 Shorts 1080x1920 & 16:9 Long Video 1920x1080, silence trimming, voiceover sync, BGM ducking, -14 LUFS loudness).",
       "icon": "icon.svg"
     }
   ]

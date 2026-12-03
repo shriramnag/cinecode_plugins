@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rea-video"
-version = "0.1.0"
+version = "0.2.0"
 description = "Reverse engineer any video: shot-level production-method forensics (live action / AI video / code render / mixed) and remake planning."
 readme = "README.md"
 requires-python = ">=3.10"

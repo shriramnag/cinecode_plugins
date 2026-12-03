@@ -171,6 +171,7 @@ HELP = {
     "prefs.remove_note": "remove preference note #N (1-based)",
     "memory": "show what is remembered: preferences and common corrections; can export them as eval samples",
     "memory.export_labels": "export remembered corrections to a labels YAML file for rea-video eval",
+    "edit": "automated AI video editing (supports 9:16 Shorts and 16:9 long landscape videos, silence trimming, voiceover sync, clean frames, BGM ducking, -14 LUFS loudness, and cached scene renders)",
 }
 
 

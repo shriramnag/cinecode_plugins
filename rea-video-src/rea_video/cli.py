@@ -939,6 +939,81 @@ def cmd_memory(args) -> int:
     return 0
 
 
+def cmd_edit(args) -> int:
+    from .editor import (
+        DEFAULT_CLONED_VOICE_SAMPLE,
+        create_edit_plan,
+        mutate_plan,
+        probe_media,
+        render_plan,
+    )
+
+    sub_cmd = getattr(args, "edit_cmd", None)
+    if sub_cmd == "inspect":
+        meta = probe_media(args.video)
+        print(json.dumps(meta, ensure_ascii=False, indent=2))
+        return 0
+
+    if sub_cmd == "plan":
+        plan = create_edit_plan(
+            sources=list(args.sources),
+            fmt=args.format,
+            title=args.title,
+            goal=args.goal,
+            auto_trim_silence=bool(args.trim_silence),
+            crop_mode=args.crop_mode,
+            bgm_path=args.bgm,
+            voice_profile_path=args.voice_profile or DEFAULT_CLONED_VOICE_SAMPLE,
+            output_dir=args.out_dir,
+            probe_inputs=not bool(args.no_probe),
+        )
+        out_path = Path(args.output or (Path(plan["output_dir"]) / "edit_plan.json"))
+        write_json(out_path, plan)
+        print(json.dumps({"ok": True, "plan_path": str(out_path.resolve()), "format": plan["format"], "width": plan["width"], "height": plan["height"], "scenes": len(plan["scenes"])}, ensure_ascii=False))
+        return 0
+
+    if sub_cmd == "update":
+        plan_path = Path(args.plan)
+        plan = read_json(plan_path)
+        updates = {
+            "action": args.action,
+            "scene_index": args.scene,
+            "format": args.format,
+            "trim_start": args.trim_start,
+            "trim_end": args.trim_end,
+            "speed": args.speed,
+            "zoom": args.zoom,
+            "volume": args.volume,
+            "crop_mode": args.crop_mode,
+            "voiceover": args.voiceover,
+            "bgm": args.bgm,
+            "bgm_volume": args.bgm_volume,
+            "source": args.source,
+        }
+        if args.mute_original is not None:
+            updates["mute_original"] = args.mute_original.lower() in ("1", "true", "yes")
+        if args.order:
+            updates["order"] = [int(x.strip()) for x in args.order.split(",") if x.strip()]
+        mutate_plan(plan, updates)
+        write_json(plan_path, plan)
+        print(json.dumps({"ok": True, "plan_path": str(plan_path.resolve()), "format": plan["format"], "width": plan["width"], "height": plan["height"], "scenes": len(plan["scenes"])}, ensure_ascii=False))
+        return 0
+
+    if sub_cmd == "render":
+        plan = read_json(Path(args.plan))
+        res = render_plan(
+            plan=plan,
+            output_path=args.output,
+            draft=bool(args.draft),
+            use_cache=not bool(args.no_cache),
+        )
+        print(json.dumps(res, ensure_ascii=False))
+        return 0
+
+    print("Usage: rea-video edit {inspect|plan|update|render} ...", file=sys.stderr)
+    return 2
+
+
 def _cli_lang(argv: list[str] | None) -> str | None:
     """CLI language: an explicit --lang, then $REA_VIDEO_LANG, then prefs lang."""
     from .memory import pref
@@ -1181,6 +1256,50 @@ def main(argv: list[str] | None = None) -> int:
     me = sub.add_parser("memory", help="看记住了什么：偏好、常见纠正类型；可导出为评测样本")
     me.add_argument("--export-labels", metavar="YAML")
     me.set_defaults(func=cmd_memory)
+
+    ed = sub.add_parser("edit", help="AI 自动化视频剪辑（支持 9:16 竖屏 Shorts 与 16:9 横屏长视频、静音裁剪、配音对齐、-14 LUFS 混音）")
+    ed.set_defaults(func=cmd_edit, edit_cmd=None)
+    ed_sub = ed.add_subparsers(dest="edit_cmd")
+
+    ed_ins = ed_sub.add_parser("inspect", help="读取视频分辨率、时长、帧率与音轨信息")
+    ed_ins.add_argument("video")
+
+    ed_pl = ed_sub.add_parser("plan", help="生成多场景 edit_plan.json（支持 9:16 / 16:9 / 1:1 / original）")
+    ed_pl.add_argument("sources", nargs="+")
+    ed_pl.add_argument("--format", default="9:16", help="输出比例: 9:16 (Shorts) / 16:9 (长视频) / 1:1 / original")
+    ed_pl.add_argument("--title", default="CineCode Video Edit")
+    ed_pl.add_argument("--goal", default="")
+    ed_pl.add_argument("--trim-silence", action="store_true", help="自动检测并切除静音停顿")
+    ed_pl.add_argument("--crop-mode", choices=("crop", "blur_pad"), default=None)
+    ed_pl.add_argument("--bgm", default=None)
+    ed_pl.add_argument("--voice-profile", default=None)
+    ed_pl.add_argument("--out-dir", default=None)
+    ed_pl.add_argument("--no-probe", action="store_true")
+    ed_pl.add_argument("-o", "--output", default=None)
+
+    ed_up = ed_sub.add_parser("update", help="修改场景参数、重排/删除片段或切换 9:16 / 16:9")
+    ed_up.add_argument("plan")
+    ed_up.add_argument("--action", choices=("update_scene", "delete_scene", "reorder_scenes", "append_scene"), default="update_scene")
+    ed_up.add_argument("--scene", type=int, default=1)
+    ed_up.add_argument("--format", default=None)
+    ed_up.add_argument("--trim-start", type=float, default=None)
+    ed_up.add_argument("--trim-end", type=float, default=None)
+    ed_up.add_argument("--speed", type=float, default=None)
+    ed_up.add_argument("--zoom", type=float, default=None)
+    ed_up.add_argument("--volume", type=float, default=None)
+    ed_up.add_argument("--mute-original", default=None)
+    ed_up.add_argument("--crop-mode", choices=("crop", "blur_pad"), default=None)
+    ed_up.add_argument("--voiceover", default=None)
+    ed_up.add_argument("--bgm", default=None)
+    ed_up.add_argument("--bgm-volume", type=float, default=None)
+    ed_up.add_argument("--source", default=None)
+    ed_up.add_argument("--order", default=None)
+
+    ed_rn = ed_sub.add_parser("render", help="按 edit_plan.json 渲染最终视频或快速预览草稿（支持分场景缓存）")
+    ed_rn.add_argument("plan")
+    ed_rn.add_argument("-o", "--output", required=True)
+    ed_rn.add_argument("--draft", action="store_true")
+    ed_rn.add_argument("--no-cache", action="store_true")
 
     for sp in sub.choices.values():  # also accept `rea-video decompose x.mp4 --env-file ...` and `<cmd> --lang en`
         sp.add_argument("--env-file", default=argparse.SUPPRESS, help=argparse.SUPPRESS)
