@@ -1,0 +1,68 @@
+{
+  "repo": "shriramnag/cinecode_plugins",
+  "branch": "main",
+  "plugins": [
+    {
+      "name": "dice_and_coin",
+      "description": "Fun randomizers — roll dice and flip a coin.",
+      "author": "Shriram Nag · MYRAA (CineCode-AI)",
+      "path": "tools/dice_and_coin.py",
+      "tools": [
+        "roll_dice",
+        "flip_coin"
+      ]
+    },
+    {
+      "name": "unit_converter",
+      "description": "Convert length, weight and temperature units.",
+      "author": "Shriram Nag · MYRAA (CineCode-AI)",
+      "path": "tools/unit_converter.py",
+      "tools": [
+        "convert_length",
+        "convert_weight",
+        "convert_temperature"
+      ]
+    },
+    {
+      "name": "password_generator",
+      "description": "Create strong random passwords and memorable passphrases.",
+      "author": "Shriram Nag · MYRAA (CineCode-AI)",
+      "path": "tools/password_generator.py",
+      "tools": [
+        "generate_password",
+        "generate_passphrase"
+      ]
+    },
+    {
+      "name": "text_toolkit",
+      "description": "Text utilities: word/char count, case change, base64 encode/decode.",
+      "author": "Shriram Nag · MYRAA (CineCode-AI)",
+      "path": "tools/text_toolkit.py",
+      "tools": [
+        "text_stats",
+        "change_case",
+        "base64_encode",
+        "base64_decode"
+      ]
+    },
+    {
+      "name": "emi_calculator",
+      "description": "Loan EMI and compound-interest calculators.",
+      "author": "Shriram Nag · MYRAA (CineCode-AI)",
+      "path": "tools/emi_calculator.py",
+      "tools": [
+        "loan_emi",
+        "compound_interest"
+      ]
+    },
+    {
+      "name": "dad_joke",
+      "description": "Tell a random dad joke (fetched from a free public API).",
+      "author": "Shriram Nag · MYRAA (CineCode-AI)",
+      "path": "tools/dad_joke.py",
+      "tools": [
+        "random_dad_joke"
+      ]
+    }
+  ]
+}

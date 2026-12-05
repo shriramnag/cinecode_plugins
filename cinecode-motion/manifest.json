@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "id": "cinecode-motion",
+  "name": "CineCode Motion Studio · Auto Video Skills",
+  "version": "1.0.0",
+  "description": "Lightweight (~686 KB, zero 600MB binaries) motion graphics, timing, audio ducking & automatic 9:16/16:9 FFmpeg/React video editing skills for CineCode-AI & MYRAA (Shriram Nag).",
+  "icon": "icon.svg"
+}

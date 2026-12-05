@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "id": "cinecode-book-rag",
+  "name": "MYRAA Book RAG · CineCode Knowledge Base",
+  "version": "1.0.0",
+  "description": "Lightweight SQLite Book & PDF RAG engine for MYRAA in CineCode-AI (Shriram Nag) with 500-word overlapping chunks and page-number citations.",
+  "icon": "icon.svg"
+}

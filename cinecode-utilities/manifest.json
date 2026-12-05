@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "id": "cinecode-utilities",
+  "name": "CineCode Utilities · MYRAA Toolkit",
+  "version": "1.0.0",
+  "description": "Rebranded zero-bloat utility toolkit for MYRAA & CineCode-AI (Shriram Nag): EMI Calculator, Unit Converter, Password Generator, Text Toolkit, Dice/Coin, and Jokes.",
+  "icon": "icon.svg"
+}

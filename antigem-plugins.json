@@ -40,6 +40,38 @@
       "version": "0.2.0",
       "description": "Skill + CLI for complete video reverse-engineering AND clean-frame automated video editing (9:16 Shorts 1080x1920 & 16:9 Long Video 1920x1080, silence trimming, voiceover sync, BGM ducking, -14 LUFS loudness).",
       "icon": "icon.svg"
+    },
+    {
+      "path": "cinecode-utilities",
+      "id": "cinecode-utilities",
+      "name": "CineCode Utilities · MYRAA Toolkit",
+      "version": "1.0.0",
+      "description": "6 built-in MYRAA utilities for CineCode-AI (Shriram Nag): EMI calculator, unit converter, password generator, text toolkit, dice/coin, and jokes.",
+      "icon": "icon.svg"
+    },
+    {
+      "path": "myraa-mobile-skills",
+      "id": "myraa-mobile-skills",
+      "name": "MYRAA Mobile Skills · CineCode-AI",
+      "version": "1.0.0",
+      "description": "8 mobile Hinglish/Hindi playbooks for MYRAA: Daily Briefing, WhatsApp Pro, Call Secretary, Photo Share, Music DJ, Phone Care, Study Focus, AI Image Gen.",
+      "icon": "icon.svg"
+    },
+    {
+      "path": "cinecode-book-rag",
+      "id": "cinecode-book-rag",
+      "name": "MYRAA Book RAG · CineCode Knowledge Base",
+      "version": "1.0.0",
+      "description": "Lightweight SQLite Document & PDF Knowledge RAG with 500-word chunking and page citations for CineCode-AI & MYRAA.",
+      "icon": "icon.svg"
+    },
+    {
+      "path": "cinecode-motion",
+      "id": "cinecode-motion",
+      "name": "CineCode Motion Studio · Auto Video Skills",
+      "version": "1.0.0",
+      "description": "Lightweight (~686 KB, no 600MB bloat) motion graphics & automatic 9:16/16:9 video editing skills integrated with FFmpeg/MyraaVideoTools & ClipPolish.",
+      "icon": "icon.svg"
     }
   ]
 }

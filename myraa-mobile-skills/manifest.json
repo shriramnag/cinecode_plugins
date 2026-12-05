@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "id": "myraa-mobile-skills",
+  "name": "MYRAA Mobile Skills · CineCode-AI",
+  "version": "1.0.0",
+  "description": "8 Hinglish/Hindi mobile assistant playbooks for MYRAA in CineCode-AI (by Shriram Nag): Daily Briefing, WhatsApp Pro, Call Secretary, Photo Share, Music DJ, Phone Care, Study Focus, AI Image Gen.",
+  "icon": "icon.svg"
+}
