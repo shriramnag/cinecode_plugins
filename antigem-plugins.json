@@ -69,8 +69,8 @@
       "path": "cinecode-motion",
       "id": "cinecode-motion",
       "name": "CineCode Motion Studio · Auto Video Skills",
-      "version": "1.0.0",
-      "description": "Lightweight (~686 KB, no 600MB bloat) motion graphics & automatic 9:16/16:9 video editing skills integrated with FFmpeg/MyraaVideoTools & ClipPolish.",
+      "version": "1.1.0",
+      "description": "Lightweight (~810 KB, no 600MB bloat) talking-head video editing + motion graphics + automatic 9:16/16:9 skills integrated with FFmpeg/MyraaVideoTools & ClipPolish.",
       "icon": "icon.svg"
     }
   ]
