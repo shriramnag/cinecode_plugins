@@ -72,6 +72,14 @@
       "version": "1.1.0",
       "description": "Lightweight (~810 KB, no 600MB bloat) talking-head video editing + motion graphics + automatic 9:16/16:9 skills integrated with FFmpeg/MyraaVideoTools & ClipPolish.",
       "icon": "icon.svg"
+    },
+    {
+      "path": "cinecode-hindi-story",
+      "id": "cinecode-hindi-story",
+      "name": "CineCode Hindi Story Studio · Animated Video",
+      "version": "1.0.0",
+      "description": "End-to-end Hindi animated story & AI-finance video creation plugin for CineCode-AI & MYRAA: fact-checked topics, spoken Hindi script, cloned/AI voice, 3D cutout motion engine, procedural SFX/BGM & SEO.",
+      "icon": "icon.svg"
     }
   ]
 }

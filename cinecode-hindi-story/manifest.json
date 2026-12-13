@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "id": "cinecode-hindi-story",
+  "name": "CineCode Hindi Story Studio · Animated Video",
+  "version": "1.0.0",
+  "description": "End-to-end Hindi animated story & AI-finance video creation plugin for CineCode-AI & MYRAA (by Shriram Nag): fact-checked topics, spoken Hindi Devanagari scripts, cloned/AI voiceover, 3D cutout motion engine, procedural music & SFX, and SEO.",
+  "icon": "icon.svg"
+}

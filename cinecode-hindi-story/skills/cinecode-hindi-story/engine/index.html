@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>engine</title>
+<style>
+  @font-face { font-family: "Baloo 2"; font-weight: 800; src: url("/engine/fonts/baloo-2-devanagari-800-normal.woff2") format("woff2");
+    unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+  @font-face { font-family: "Baloo 2"; font-weight: 800; src: url("/engine/fonts/baloo-2-latin-800-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+  #stage canvas { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  .ov { position: absolute; inset: 0; pointer-events: none; }
+  #vignette { background: radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.42) 100%); }
+  #grain { opacity: 0.06; mix-blend-mode: overlay; }
+  #fade { background: #000; opacity: 0; }
+  #flash { background: #fff; opacity: 0; }
+  #captions { display: flex; justify-content: center; align-items: center; }
+  .cap {
+    position: absolute; left: 0; right: 0; text-align: center;
+    font-family: "Baloo 2", sans-serif; font-weight: 800; color: #fff; line-height: 1.25;
+    paint-order: stroke fill; -webkit-text-stroke: 11px #000; letter-spacing: 0.5px;
+    white-space: nowrap; transform-origin: 50% 50%;
+  }
+  .cap .w.on { color: #ffd23f; }
+  .title { position: absolute; font-family: "Baloo 2", sans-serif; font-weight: 800; color: #fff;
+    paint-order: stroke fill; -webkit-text-stroke: 8px #000; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="ov" id="vignette"></div>
+  <canvas class="ov" id="grain" width="480" height="270"></canvas>
+  <div class="ov" id="titles"></div>
+  <div class="ov" id="captions"></div>
+  <div class="ov" id="fade"></div>
+  <div class="ov" id="flash"></div>
+</div>
+<script type="importmap">{ "imports": { "three": "/engine/vendor/three.module.min.js" } }</script>
+<script type="module" src="/engine/engine.js"></script>
+</body>
+</html>
