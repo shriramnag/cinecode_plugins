@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "id": "cinecode-desi-horror",
+  "name": "CineCode Desi Horror Studio · Story & Video",
+  "version": "1.0.0",
+  "description": "Complete Desi Horror Story Script Master Prompt + offline 2D animated horror kahani video renderer (flat 2D desi characters, evil-swap scares, procedural SFX/drone, 9:16 Shorts & 16:9 Long Video) integrated with CineCode-AI & MYRAA.",
+  "icon": "icon.svg"
+}

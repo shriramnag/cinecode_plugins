@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "id": "cinecode-arushi-voice",
+  "name": "CineCode Arushi Voice · Gemini Live Skill",
+  "version": "1.0.0",
+  "description": "Real-time Gemini Live voice-to-voice AI assistant master skill & checklist (AudioContext queue, Int16 PCM decode, interruption handling, 440Hz speaker diagnostic, multi-language switching & safe Android bridge).",
+  "icon": "icon.svg"
+}

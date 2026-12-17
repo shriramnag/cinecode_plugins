@@ -88,6 +88,22 @@
       "version": "8.0.0",
       "description": "Community plugin by @amjadlund09-gif integrated for CineCode-AI: turns a sentence into real 3D models (GLB/OBJ/STL/USD/USDZ/3MF), Blender scenes with PBR materials & animated cameras, offline WebGL previews, PNG stills, 360° turntables, rigs, anime-scenes & anime-rain.",
       "icon": "icon.png"
+    },
+    {
+      "path": "cinecode-desi-horror",
+      "id": "cinecode-desi-horror",
+      "name": "CineCode Desi Horror Studio · Story & Video",
+      "version": "1.0.0",
+      "description": "Horror Story Script Master Prompt + offline 2D animated desi horror kahani video engine (characters, evil-swap scares, dark rooms, procedural 48kHz horror audio/SFX, 9:16 Shorts & 16:9 Long Video, clean frames without subtitles by default).",
+      "icon": "icon.svg"
+    },
+    {
+      "path": "cinecode-arushi-voice",
+      "id": "cinecode-arushi-voice",
+      "name": "CineCode Arushi Voice · Gemini Live Skill",
+      "version": "1.0.0",
+      "description": "Real-time Gemini Live voice-to-voice AI assistant master skill & checklist (AudioContext queue, Int16 PCM decode, interruption handling, 440Hz speaker diagnostic, multi-language switching & safe Android bridge).",
+      "icon": "icon.svg"
     }
   ]
 }
